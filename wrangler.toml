@@ -5,7 +5,7 @@
 #
 # NOTE: leave the dashboard "Build command" as-is and do NOT add a [build]
 # block here, to avoid running the build twice.
-name = "securestream"
+name = "securetream"
 compatibility_date = "2026-06-25"
 
 [build]
