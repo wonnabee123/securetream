@@ -8,5 +8,8 @@
 name = "securestream"
 compatibility_date = "2026-06-25"
 
+[build]
+command = "cd frontend && npm install && npm run build"
+
 [assets]
 directory = "./frontend/out"
