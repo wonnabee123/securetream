@@ -19,10 +19,10 @@ enum DataKey {
 }
 
 #[contract]
-pub struct securetreamToken;
+pub struct SecureStreamToken;
 
 #[contractimpl]
-impl securetreamToken {
+impl SecureStreamToken {
     pub fn initialize(env: Env, admin: Address, name: String, symbol: String, decimals: u32) {
         if env.storage().instance().has(&DataKey::Admin) {
             panic!("already initialized");

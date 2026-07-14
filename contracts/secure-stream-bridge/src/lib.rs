@@ -13,10 +13,10 @@ enum DataKey {
 }
 
 #[contract]
-pub struct securetreamBridge;
+pub struct SecureStreamBridge;
 
 #[contractimpl]
-impl securetreamBridge {
+impl SecureStreamBridge {
     pub fn initialize(env: Env, token_contract: Address, pool_contract: Address, admin: Address) {
         if env.storage().instance().has(&DataKey::Admin) {
             panic!("already initialized");

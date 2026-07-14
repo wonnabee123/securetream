@@ -1,6 +1,6 @@
 #![cfg(test)]
 use super::*;
-use secure_stream_token::{securetreamToken, securetreamTokenClient};
+use secure_stream_token::{SecureStreamToken, SecureStreamTokenClient};
 use soroban_sdk::testutils::{Address as _, Events};
 use soroban_sdk::{Env, String};
 
@@ -10,11 +10,11 @@ fn test_add_liquidity() {
     env.mock_all_auths();
 
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
 
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,
@@ -38,11 +38,11 @@ fn test_add_liquidity() {
 fn test_get_price() {
     let env = Env::default();
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
 
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,
@@ -64,10 +64,10 @@ fn test_swap_output() {
     let env = Env::default();
     env.mock_all_auths();
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,
@@ -91,10 +91,10 @@ fn test_remove_liquidity() {
     let env = Env::default();
     env.mock_all_auths();
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,
@@ -118,10 +118,10 @@ fn test_swap_event() {
     let env = Env::default();
     env.mock_all_auths();
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,
@@ -144,10 +144,10 @@ fn test_inter_contract_call() {
     let env = Env::default();
     env.mock_all_auths();
     let admin = Address::generate(&env);
-    let token_id = env.register_contract(None, securetreamToken);
-    let pool_id = env.register_contract(None, securetreamPool);
-    let pool_client = securetreamPoolClient::new(&env, &pool_id);
-    let token_client = securetreamTokenClient::new(&env, &token_id);
+    let token_id = env.register_contract(None, SecureStreamToken);
+    let pool_id = env.register_contract(None, SecureStreamPool);
+    let pool_client = SecureStreamPoolClient::new(&env, &pool_id);
+    let token_client = SecureStreamTokenClient::new(&env, &token_id);
 
     token_client.initialize(
         &admin,

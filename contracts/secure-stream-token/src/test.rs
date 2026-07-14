@@ -7,8 +7,8 @@ use soroban_sdk::Env;
 fn test_initialize() {
     let env = Env::default();
     let admin = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -28,8 +28,8 @@ fn test_mint() {
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let user = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -49,8 +49,8 @@ fn test_mint_unauthorized() {
     let env = Env::default();
     let admin = Address::generate(&env);
     let user = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -71,8 +71,8 @@ fn test_transfer_fee() {
     let receiver = Address::generate(&env);
     let treasury = Address::generate(&env);
 
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -99,8 +99,8 @@ fn test_burn() {
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let user = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -121,8 +121,8 @@ fn test_set_treasury() {
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let treasury = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -140,8 +140,8 @@ fn test_events_mint() {
     env.mock_all_auths();
     let admin = Address::generate(&env);
     let user = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     client.initialize(
         &admin,
@@ -159,8 +159,8 @@ fn test_events_mint() {
 fn test_balance_zero() {
     let env = Env::default();
     let user = Address::generate(&env);
-    let contract_id = env.register_contract(None, securetreamToken);
-    let client = securetreamTokenClient::new(&env, &contract_id);
+    let contract_id = env.register_contract(None, SecureStreamToken);
+    let client = SecureStreamTokenClient::new(&env, &contract_id);
 
     // Not initialized yet, but balance should be 0 (default if not found)
     assert_eq!(client.balance(&user), 0);
