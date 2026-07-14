@@ -12,7 +12,7 @@
 [![Next.js](https://img.shields.io/badge/Frontend-Next.js_14-black?logo=next.js)](https://nextjs.org)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**Live Demo:** [securestream.take-density-niece.workers.dev](https://securestream.take-density-niece.workers.dev)
+**Live Demo:** [https://securetream.spoof-dill-frisbee.workers.dev/](https://securetream.spoof-dill-frisbee.workers.dev/)
 **Demo Video:** [Watch Walkthrough Demo](./screenshots/demo.gif)
 
 </div>
